@@ -108,7 +108,7 @@ class Polynomial:
                 term = f"{abs(coeff)}x"
             else:
                 term = f"{abs(coeff)}x^{power}"
-            term.append((coeff < 0, term))
+            terms.append((coeff < 0, term))
         result = ("-" if terms[0][0] else "") + terms[0][1]
         for negative, term in terms[1:]:
             result += (" - " if negative else " + ") + term
@@ -250,7 +250,7 @@ class Polynomial:
         result = [0]*(len(self.coefficients) + 1)
         result[0] = constant
         for i in range(len(self.coefficients)):
-            result[i+1] = self.coefficients / (i + 1)
+            result[i+1] = self.coefficients[i] / (i + 1)
         return Polynomial(result)
       
                 
@@ -275,4 +275,4 @@ class Polynomial:
         """
         F = self.antiderivative()
         return F(x_max) - F(x_min)
-      
+
